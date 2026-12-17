@@ -1,5 +1,3 @@
-"""Classify banknotes as authentic or forged from four image measurements."""
-
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, precision_score, recall_score
