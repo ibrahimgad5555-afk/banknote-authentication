@@ -1,42 +1,21 @@
 # Banknote Authentication
 
-University project for the AI course at Badr University in Assiut.
+Binary classifier that tells authentic banknotes from forged ones using four features extracted from banknote images (variance, skewness, curtosis, entropy).
 
-A machine learning model that classifies banknotes into two classes (authentic or forged) from four measurements taken from their images.
+## Results (20% hold-out test set)
 
-## Dataset
-`Banknote_Authentication.csv` has 1372 rows (banknotes) and 5 columns. It matches the public Banknote Authentication dataset from the UCI Machine Learning Repository.
+| Model | Accuracy | Precision | Recall | F1 |
+|---|---|---|---|---|
+| Logistic Regression | 0.9855 | 0.9683 | 1.0000 | 0.9839 |
+| Naive Bayes | 0.8582 | 0.8487 | 0.8279 | 0.8382 |
 
-| Column | Meaning |
-|---|---|
-| variance | Variance of the wavelet-transformed image |
-| skewness | Skewness of the wavelet-transformed image |
-| curtosis | Curtosis of the wavelet-transformed image |
-| entropy | Entropy of the image |
-| class | Target label (0 or 1) |
+## Run
 
-Class 0 has 762 samples and class 1 has 610.
-
-## Method
-1. Load and explore the data with pandas.
-2. Separate the features (X) from the label (y).
-3. Split into 80% training and 20% testing (`random_state=42`).
-4. Train a Logistic Regression model on the training set.
-5. Predict the test set and measure accuracy.
-
-## Result
-Accuracy on the test set: **98.55%** (271 of 275 banknotes classified correctly).
-
-The evaluation uses a single train/test split, so the number is an estimate.
-
-## Run it
 ```
 pip install -r requirements.txt
-jupyter notebook Banknote_Authentication.ipynb
+python banknote_classifier.py
 ```
-Or upload the notebook and the CSV to Google Colab and choose Runtime, Run all.
 
 ## Files
-- `Banknote_Authentication.ipynb`: code and report
-- `Banknote_Authentication.csv`: dataset
-- `requirements.txt`: Python packages
+- `banknote_classifier.py`: data loading, train/test split, training and evaluation
+- `Banknote_Authentication.csv`: dataset (1372 samples, 4 features, binary label)
